@@ -1,6 +1,6 @@
 const DB_NAME = 'school_cal_notifs';
 const STORE_NAME = 'scheduled';
-const CACHE_NAME = 'school-cal-v1';
+const CACHE_NAME = 'school-cal-v2';
 const OFFLINE_URL = '/';
 
 const openDB = () =>
@@ -122,7 +122,7 @@ self.addEventListener('fetch', (e) => {
       .then((response) => {
         // Cache successful responses for static assets
         if (response.ok && (
-          e.request.url.includes('/static/') ||
+          e.request.url.includes('/assets/') ||
           e.request.url.endsWith('.png') ||
           e.request.url.endsWith('.ico') ||
           e.request.url.endsWith('.json')
