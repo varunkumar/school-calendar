@@ -7,7 +7,7 @@ export default defineConfig({
       name: 'treat-js-files-as-jsx',
       async transform(code, id) {
         if (!id.match(/src\/.*\.js$/)) return null
-        return transformWithEsbuild(code, id.replace(/\.js$/, '.jsx'), { loader: 'jsx' })
+        return transformWithEsbuild(code, id.replace(/\.js$/, '.jsx'), { loader: 'jsx', jsx: 'automatic' })
       },
     },
     react(),

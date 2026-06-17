@@ -1,8 +1,9 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import 'react-big-calendar/lib/css/react-big-calendar.css';
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
 
 /* Prevent any element from causing horizontal page scroll */
 html, body {
@@ -14,9 +15,6 @@ html, body {
   background-color: #111827; /* gray-900 */
   color: #f9fafb; /* gray-50 */
 }
-
-/* React Big Calendar Styles */
-@import 'react-big-calendar/lib/css/react-big-calendar.css';
 
 .rbc-calendar {
   @apply bg-white rounded-lg shadow-lg;
