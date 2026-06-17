@@ -25,6 +25,7 @@ import OfflineIndicator from './components/OfflineIndicator';
 import SearchModal from './components/SearchModal';
 import SectionsView from './components/SectionsView';
 import TimingsView from './components/TimingsView';
+import UpdateBanner from './components/UpdateBanner';
 import { allCalendarEvents } from './data/realCalendarData';
 import { useNotifications } from './hooks/useNotifications';
 import { useTheme } from './hooks/useTheme';
@@ -38,6 +39,8 @@ import {
   trackPageView,
   trackViewModeChange,
 } from './utils/analytics';
+
+/* global __BUILD_TIME__ */
 
 const localizer = momentLocalizer(moment);
 
@@ -69,6 +72,14 @@ function App() {
   const [viewMode, setViewMode] = useState(
     () => localStorage.getItem('cal_viewMode') || 'calendar'
   );
+  const [showUpdateBanner, setShowUpdateBanner] = useState(false);
+
+  useEffect(() => {
+    if (!('serviceWorker' in navigator)) return;
+    const handleControllerChange = () => setShowUpdateBanner(true);
+    navigator.serviceWorker.addEventListener('controllerchange', handleControllerChange);
+    return () => navigator.serviceWorker.removeEventListener('controllerchange', handleControllerChange);
+  }, []);
 
   useEffect(() => {
     initGA();
@@ -447,7 +458,15 @@ function App() {
         <a href="https://twitter.com/varunkumar" target="_blank" rel="noopener noreferrer" className="hover:text-gray-600 transition-colors">@varunkumar</a>
         {' · '}
         <a href="https://instagram.com/varunkumar" target="_blank" rel="noopener noreferrer" className="hover:text-gray-600 transition-colors">Instagram</a>
+        {' · '}
+        <span title={new Date(__BUILD_TIME__).toLocaleString('en-IN')}>
+          Updated {new Date(__BUILD_TIME__).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}
+        </span>
       </footer>
+
+      {showUpdateBanner && (
+        <UpdateBanner onRefresh={() => window.location.reload()} />
+      )}
     </div>
   );
 }
