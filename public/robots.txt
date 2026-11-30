@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://calendar.adhiyan.in/sitemap.xml
+Sitemap: https://calendar.aganvee.in/sitemap-aganvee.xml
