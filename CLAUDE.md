@@ -59,19 +59,12 @@ For Netlify deployment, set these in the Netlify dashboard under Site Settings >
 
 ## Deployment
 
-### Main site
-- Netlify site: `gcis-calendar` (branch: `main`)
-- Domains:
-  - `calendar.adhiyan.in` — DNS via Cloudflare (orange cloud, proxied). SSL mode: Full.
-  - `calendar.aganvee.in` — DNS managed directly by Netlify.
-- Default class selection is domain-driven (`App.js` → `getDomainDefaultClass`): `calendar.adhiyan.in` → Class VI, `calendar.aganvee.in` → Class I.
+Cloudflare Worker `school-calendar` with static assets (`wrangler.jsonc`). Workers Builds: `npm run build`, then `npx wrangler deploy`.
 
-### Archive (2025-26)
-- Netlify branch deploy: `archive/2025-26` → `https://archive-2025-26--gcis-calendar.netlify.app`
-- Accessible at: `calendar.adhiyan.in/archives/2025-26`
-- Cloudflare Worker: `school-diary-archive-2026-26` with route `calendar.adhiyan.in/archives/2025-26*`
-- Worker rewrites HTML asset paths (adds `/archives/2025-26` prefix) since the Netlify branch build does not include the `homepage` prefix.
-- The archive branch has `"homepage": "/archives/2025-26"` in `package.json` but it is not reflected in the Netlify build output — the worker compensates for this.
+- `calendar.adhiyan.in` uses a Worker route.
+- `calendar.aganvee.in` is still on Netlify until the `aganvee.in` nameservers move. Keep `netlify.toml` until then.
+- The 2025-26 archive is a frozen build in `public/archives/2025-26/`. The source is the `archive/2025-26` branch.
+- `VITE_GA_MEASUREMENT_ID` comes from `.env.production`.
 
 ### Debugging archive notifications (IndexedDB)
 ```js
