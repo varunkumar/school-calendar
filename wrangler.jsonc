@@ -5,6 +5,8 @@
   "observability": { "enabled": true },
   "assets": { "directory": "dist", "not_found_handling": "single-page-application" },
   "workers_dev": true,
-  "routes": [{ "pattern": "calendar.adhiyan.in/*", "zone_name": "adhiyan.in" },
-    { "pattern": "calendar.aganvee.in/*", "zone_name": "aganvee.in" }]
+  "routes": [
+    { "pattern": "calendar.adhiyan.in", "custom_domain": true },
+    { "pattern": "calendar.aganvee.in", "custom_domain": true }
+  ]
 }
