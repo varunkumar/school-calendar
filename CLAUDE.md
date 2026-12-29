@@ -7,14 +7,13 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ```bash
 npm start           # Dev server at http://localhost:3000
 npm run build       # Production build
-npm run build:netlify  # Production build with CI=false (suppresses warnings-as-errors)
 npm test            # Run tests (Jest/React Testing Library)
 npm test -- --testPathPattern=ComponentName  # Run a single test file
 ```
 
 ## Architecture
 
-This is a Create React App project (React 18, no TypeScript) deployed on Netlify.
+This is a Create React App project (React 18, no TypeScript) deployed on Cloudflare Workers.
 
 **Data flow:** All calendar events originate from `src/data/data.json` (raw JSON). `src/data/realCalendarData.js` parses and categorizes those entries into `allCalendarEvents` — an array of event objects with `date`, `endDate`, `category`, `title`, `description`, `classes`, etc. `App.js` imports this array as the single source of truth.
 
@@ -55,14 +54,13 @@ Edit `src/data/data.json` — `realCalendarData.js` parses it automatically. The
 | `REACT_APP_ENABLE_EXPORT` | Set to `false` to hide Export button |
 | `REACT_APP_ENABLE_SEARCH` | Set to `false` to hide Search |
 
-For Netlify deployment, set these in the Netlify dashboard under Site Settings > Environment Variables.
+Set these in `.env.production`.
 
 ## Deployment
 
 Cloudflare Worker `school-calendar` with static assets (`wrangler.jsonc`). Workers Builds: `npm run build`, then `npx wrangler deploy`.
 
-- `calendar.adhiyan.in` uses a Worker route.
-- `calendar.aganvee.in` is still on Netlify until the `aganvee.in` nameservers move. Keep `netlify.toml` until then.
+- `calendar.adhiyan.in` and `calendar.aganvee.in` are custom domains of the Worker.
 - The 2025-26 archive is a frozen build in `public/archives/2025-26/`. The source is the `archive/2025-26` branch.
 - `VITE_GA_MEASUREMENT_ID` comes from `.env.production`.
 
