@@ -21,7 +21,6 @@
   "scripts": {
     "start": "vite",
     "build": "vite build",
-    "build:netlify": "npm run build",
     "preview": "vite preview",
     "test": "react-scripts test"
   },

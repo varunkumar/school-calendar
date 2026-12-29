@@ -19,7 +19,7 @@ A modern, responsive school academic calendar portal built with React, featuring
 - **Styling**: Tailwind CSS
 - **Icons**: Lucide React
 - **Build Tool**: Create React App
-- **Deployment**: Netlify
+- **Deployment**: Cloudflare Workers
 
 ## Getting Started
 
@@ -60,23 +60,14 @@ npm start
 
 ## Deployment
 
-### Netlify Deployment
+A push to `main` deploys the Worker `school-calendar` (see `wrangler.jsonc`).
 
-This project is configured for easy deployment on Netlify:
-
-1. Build the project:
+To deploy by hand:
 
 ```bash
 npm run build
+npx wrangler deploy
 ```
-
-2. Deploy to Netlify:
-   - Connect your Git repository to Netlify
-   - Set build command: `npm run build`
-   - Set publish directory: `build`
-   - Deploy!
-
-The `netlify.toml` file is already configured with the necessary settings.
 
 ## Customization
 
@@ -216,9 +207,6 @@ This portal includes Google Analytics 4 (GA4) integration for tracking user enga
    REACT_APP_GA_MEASUREMENT_ID=G-XXXXXXXXXX
    ```
 
-4. **For Netlify Deployment**:
-   - In your Netlify dashboard, go to Site Settings > Environment Variables
-   - Add: `REACT_APP_GA_MEASUREMENT_ID` with your GA4 Measurement ID
 
 ### Analytics Events Tracked
 
